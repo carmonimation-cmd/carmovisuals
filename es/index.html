@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carmo Visuals — Editor de vídeo y artista 3D</title>
+  <meta name="description" content="Editor de vídeo y artista 3D freelance. Edición para YouTube, anuncios, CGI y animación 3D para marcas y creadores.">
+  <link rel="icon" type="image/svg+xml" href="../media/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="alternate" hreflang="en" href="https://carmovisuals.com/">
+  <link rel="alternate" hreflang="es" href="https://carmovisuals.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://carmovisuals.com/">
+</head>
+<body data-lang="es" data-root="../">
+
+  <header class="nav">
+    <a class="logo" href="#top"><span class="logo-mark"><img src="../media/logoNoBackground.svg" alt="Logo de Carmo Visuals"></span><span class="logo-text"><span class="logo-word" aria-hidden="true"><i>C</i><i>A</i><i>R</i><i>M</i><i>O</i></span><span class="logo-word" aria-hidden="true"><i>V</i><i>I</i><i>S</i><i>U</i><i>A</i><i>L</i><i>S</i></span></span></a>
+    <nav>
+      <!-- Services: desplegable con las tres secciones de trabajo -->
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dd-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="services-menu">
+          <span data-i18n="nav.services"></span>
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-dd-menu" id="services-menu">
+          <a href="#video" data-i18n="nav.video"></a>
+          <a href="#short" data-i18n="nav.short"></a>
+          <a href="#product" data-i18n="nav.product"></a>
+        </div>
+      </div>
+      <a class="nav-contact" href="#contact" data-i18n="nav.contact"></a>
+      <a href="about/" data-i18n="nav.about"></a>
+    </nav>
+    <a class="lang" href="../" hreflang="en">EN</a>
+  </header>
+
+  <main>
+    <!-- HERO: imagen de portada, se configura en js/data.js (heroImage) -->
+    <section class="hero" id="top">
+      <!-- Vídeo de fondo del hero (2048x1024): empieza cuando se despliega el logo con el título; se reproduce hasta el final y luego hace ping-pong (atrás hasta el fotograma 76 y otra vez adelante). Ver main.js y data.js. Archivos en media/hero-bg/ (ver README.md de esa carpeta) -->
+      <video class="hero-bg-video" muted playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="../media/hero-bg/hero-bg.webm" type="video/webm">
+        <source src="../media/hero-bg/hero-bg.mp4" type="video/mp4">
+      </video>
+      <img class="hero-media" id="hero-media" alt="">
+      <div class="wrap hero-content">
+        <div class="hero-brand">
+          <div class="hero-stage">
+            <!-- Título + subtítulo + descripción: salen juntos de detrás del logo cuando termina el vídeo -->
+            <div class="hero-bio">
+              <h1 data-i18n="hero.title"></h1>
+              <p class="hero-sub" data-i18n="hero.subtitle"></p>
+              <p class="hero-bio-text" data-i18n="about.text" data-i18n-html></p>
+              <!-- Botones: "My work" lleva a Long form y "Contact me" a Contacto -->
+              <div class="hero-actions">
+                <a class="btn btn--ghost" href="#video" data-i18n="myWork"></a>
+                <a class="btn btn--primary" href="#contact" data-i18n="contactMe"></a>
+              </div>
+            </div>
+            <div class="hero-frame">
+              <div class="hero-video-wrap">
+                <!-- Marco vacío (sin texto): desaparece solo cuando el vídeo empieza a reproducirse -->
+                <div class="hero-video-placeholder" aria-hidden="true"></div>
+                <!-- Vídeo del logo animado: se reproduce una sola vez (sin loop). Archivos en media/hero-video/ (ver README.md de esa carpeta) -->
+                <video class="hero-video" muted autoplay playsinline preload="auto" aria-label="Carmo Visuals logo">
+                  <source src="../media/hero-video/logo-anim.mov" type='video/quicktime; codecs="hvc1"'>
+                  <source src="../media/hero-video/logo-anim.webm" type="video/webm">
+                  <source src="../media/hero-video/logo-anim.mp4" type="video/mp4">
+                </video>
+                <!-- Al terminar el vídeo y pasar el ratón: aparece esta imagen + el botón "About me" (lleva a la página About me) -->
+                <img class="hero-hover-img" src="../media/hero-hover.jpg" alt="" aria-hidden="true" draggable="false">
+                <a class="hero-work-pill" href="about/" tabindex="-1" data-i18n="nav.about"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: LONG FORM -->
+    <section class="section" id="video">
+      <div class="wrap wrap--wide">
+        <div class="section-head section-head--center">
+          <h2 data-i18n="video.title"></h2>
+        </div>
+        <div class="grid" id="grid-video"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: SHORT FORM -->
+    <section class="section" id="short">
+      <div class="wrap">
+        <div class="section-head section-head--center">
+          <h2 data-i18n="short.title"></h2>
+        </div>
+        <div class="grid" id="grid-short"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: CGI VIDEOS -->
+    <section class="section" id="product">
+      <div class="wrap wrap--wide">
+        <div class="section-head section-head--center">
+          <h2 data-i18n="product.title"></h2>
+        </div>
+        <div class="grid" id="grid-product"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CONTACTO -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="contact.eyebrow"></p>
+        <p class="muted" data-i18n="contact.text"></p>
+        <!-- Los enlaces se cambian en js/data.js (email, instagram, twitter) -->
+        <ul class="contact-links">
+          <li><a data-email href="mailto:contact@carmovisuals.com"><span class="title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg><span class="label" data-i18n="contact.email"></span></span><span class="handle" data-handle="email"></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a data-ig href="https://www.instagram.com/tu_usuario" target="_blank" rel="noopener"><span class="title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/></svg><span class="label">Instagram</span></span><span class="handle" data-handle="instagram"></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a data-tw href="https://x.com/tu_usuario" target="_blank" rel="noopener"><span class="title"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span class="label">Twitter</span></span><span class="handle" data-handle="twitter"></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 Carmo Visuals</span>
+    </div>
+  </footer>
+
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
